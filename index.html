@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rupali Ghadge Portfolio</title>
+<meta name="description" content="Rupali Ghadge, Java Full Stack Developer in Pune. Java, Spring Boot, React, MySQL projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a fresher's portfolio, confident and tidy
+   IDEA a metro map: her full stack is one line, a request travels React -> REST API -> security -> service -> JPA -> MySQL
+   PICTURE large metro diagram of that line in the first screen; skills are drawn as coloured lines further down
+   COLOUR white ground, black ink, line colours red, blue, amber, green; night ground #0e1116
+   TYPE Figtree 800 for names and titles, Figtree 400-600 for text
+   LAYOUT laptop: name and intro across the top, metro line full width beneath; phone: name, line turns vertical, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--muted:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e3e6ec,#262c36);--panel:light-dark(#f6f7f9,#151a22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;text-decoration:none;font-size:18px;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;border-radius:50%;border:4px solid var(--red);display:inline-block}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:500;color:var(--muted)}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--panel)}
+h1{font-weight:800;font-size:clamp(44px,7vw,76px);line-height:1.02;letter-spacing:-.03em;margin:0}
+h2{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h3{font-weight:800;font-size:22px;line-height:1.2;margin:0}
+p{margin:0}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:40em;margin-top:14px}
+.lead b{color:var(--ink);font-weight:600}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.links a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fig{position:relative;height:300px;margin-top:clamp(24px,4vw,44px);border-top:6px solid var(--ink);padding-top:8px}
+.fig>svg{position:absolute;inset:14px 0 0 0;width:100%;height:calc(100% - 14px)}
+.fig-cap{font-size:14px;color:var(--muted);margin-top:10px}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.sub{color:var(--muted);font-size:17px;max-width:44em}
+.project{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;padding-block:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
+.project:first-of-type{border-top:0}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+ul.points{margin:0;padding-left:20px}
+ul.points li{margin-bottom:6px}
+.repo{display:inline-block;margin-top:14px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--red);overflow-wrap:anywhere}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.api{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.api-head{padding:12px 16px;font-weight:600;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.api-head span{color:var(--muted);font-weight:500;font-size:14px}
+.api-row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 16px;border-top:1px solid var(--line);font-size:14px}
+.api-row code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}
+.m{font-size:12px;font-weight:800;text-align:center;border-radius:6px;padding:2px 0;color:#fff}
+.m.GET{background:var(--green)}.m.POST{background:var(--blue)}.m.PUT{background:#7a4dd8}.m.PATCH{background:#c26a00}
+.who{font-size:12px;color:var(--muted);white-space:nowrap}
+.small-projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--panel)}
+.card p{margin-top:8px;color:var(--muted)}
+.skills{display:grid;gap:22px;margin-top:24px}
+.skill-line{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.skill-name{font-weight:800;display:flex;align-items:center;gap:10px}
+.skill-name i{width:16px;height:16px;border-radius:50%;border:4px solid currentColor}
+.track{position:relative;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;border-radius:3px;background:var(--c);transform:translateY(-50%);z-index:0}
+.stop{position:relative;z-index:1;background:var(--bg);border:3px solid var(--c);border-radius:99px;padding:4px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.big{font-weight:800;font-size:40px;line-height:1;letter-spacing:-.02em}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .sub{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.contact a.c{display:block;text-decoration:none;border:2px solid color-mix(in srgb,var(--bg) 35%,var(--ink));border-radius:12px;padding:16px 18px;min-height:44px}
+.contact a.c:hover,.contact a.c:focus-visible{border-color:var(--bg);outline:none}
+.contact a.c b{display:block;font-size:14px;opacity:.75;font-weight:500}
+.contact a.c span{font-weight:600;overflow-wrap:anywhere}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:860px){.project{grid-template-columns:minmax(0,1fr)}.contact-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero-top{grid-template-columns:minmax(0,1fr)}.fig{height:470px}.small-projects,.edu{grid-template-columns:minmax(0,1fr)}.skill-line{grid-template-columns:minmax(0,1fr);gap:4px}.links a{padding:8px 8px}.api-row{grid-template-columns:56px minmax(0,1fr)}.who{grid-column:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>Rupali Ghadge</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <h1>Rupali Ghadge</h1>
+          <p class="lead"><b>Java Full Stack Developer</b> in Pune. I build React front ends on Spring Boot REST APIs with MySQL, and I write tests for the business logic. BCA graduate, CGPA 9.32.</p>
+        </div>
+        <div class="actions">
+          <a class="btn main" href="#projects">See my projects</a>
+          <a class="btn" href="https://github.com/RupaliGhadge2865">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/rupali-ghadge-2978a4307">LinkedIn</a>
+        </div>
+      </div>
+      <div class="fig" id="metro" role="img" aria-label="How my apps are built: React UI calls a REST API, secured with JWT, handled by the service layer, saved with JPA and Hibernate into MySQL."><svg id="metro-svg"></svg></div>
+      <p class="fig-cap">One request through my stack, from the button a user clicks to the row saved in the database.</p>
+    </div>
+  </section>
+
+  <section class="band" id="projects" style="background:var(--panel)">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="sub">Two full projects with source code and tests, plus earlier Java work from college.</p>
+
+      <article class="project">
+        <div>
+          <h3>SpendWise: full stack expense tracker</h3>
+          <div class="tag-row" id="tags-spend"></div>
+          <ul class="points">
+            <li>React (Vite) dashboard connected to a Spring Boot REST API with 8 endpoints and MySQL.</li>
+            <li>Reusable components for summary cards, a budget progress bar, a category breakdown and the expense table, built with <code>useState</code> and <code>useEffect</code>.</li>
+            <li>Add, edit and delete forms; search, category filter and server-side pagination; backend validation errors shown in the form.</li>
+            <li>Monthly report with GROUP BY queries: total spent, change from last month and an over-budget alert. Money is stored as <code>BigDecimal</code>.</li>
+            <li>CSV export for any month; service logic tested with JUnit 5 and Mockito.</li>
+          </ul>
+          <a class="repo" href="https://github.com/RupaliGhadge2865/spendwise-expense-tracker">github.com/RupaliGhadge2865/spendwise-expense-tracker</a>
+        </div>
+        <figure class="shot" style="margin:0">
+          <img src="spendwise.jpg" alt="SpendWise dashboard showing total spent, change from last month, budget left, spending by category and the expense table" width="1100" height="984" loading="lazy">
+        </figure>
+      </article>
+
+      <article class="project">
+        <div>
+          <h3>HireHub: job portal REST API</h3>
+          <div class="tag-row" id="tags-hire"></div>
+          <ul class="points">
+            <li>12 REST endpoints: recruiters post jobs, candidates search and apply, recruiters shortlist, reject or hire.</li>
+            <li>Stateless JWT login with BCrypt password hashing; Recruiter and Candidate roles checked with Spring Security and <code>@PreAuthorize</code>.</li>
+            <li>Ownership checks, so a recruiter can only change their own jobs and review their own applicants.</li>
+            <li>Duplicate applications blocked in the service layer and by a database unique constraint; one JSON error format for 400, 401, 403, 404 and 409.</li>
+            <li>Unit tests with JUnit 5 and Mockito for the business rules.</li>
+          </ul>
+          <a class="repo" href="https://github.com/RupaliGhadge2865/hirehub-job-portal-api">github.com/RupaliGhadge2865/hirehub-job-portal-api</a>
+        </div>
+        <div class="api" aria-label="HireHub API endpoints">
+          <div class="api-head">HireHub API <span>12 endpoints</span></div>
+          <div id="api-rows"></div>
+        </div>
+      </article>
+
+      <div class="small-projects">
+        <div class="card">
+          <h3>Employee Management System</h3>
+          <div class="tag-row" id="tags-ems"></div>
+          <p>Layered Spring MVC web app with constructor-based dependency injection, form binding, required-field validation and duplicate-ID handling.</p>
+        </div>
+        <div class="card">
+          <h3>ATM Simulator System</h3>
+          <div class="tag-row" id="tags-atm"></div>
+          <p>11-class desktop banking app with card and PIN login, withdrawal and balance inquiry. JDBC transactions (commit and rollback) keep account tables consistent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="sub">Grouped the way they meet in a real app, one line per layer.</p>
+      <div class="skills" id="skill-lines"></div>
+    </div>
+  </section>
+
+  <section class="band" id="education" style="background:var(--panel)">
+    <div class="wrap">
+      <h2>Education and training</h2>
+      <div class="edu">
+        <div class="card">
+          <div class="big">9.32</div>
+          <p style="margin-top:4px">CGPA out of 10</p>
+          <h3 style="margin-top:14px">Bachelor of Computer Applications (BCA)</h3>
+          <p>Vidya Pratishthan's Commerce &amp; Science College, Indapur (Savitribai Phule Pune University), 2023 to 2026</p>
+        </div>
+        <div class="card">
+          <h3>Java Full Stack Development Program</h3>
+          <p>In progress: Spring Boot, Hibernate, REST APIs and React.</p>
+          <h3 style="margin-top:18px">Other courses</h3>
+          <p>Python Programming (Coding Seekho) and Data Science Track (365 Data Science).</p>
+          <h3 style="margin-top:18px">Higher Secondary Certificate</h3>
+          <p>Shri Narayandas Ramdas Junior College, Indapur, 2023</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap">
+      <h2>Let's talk</h2>
+      <p class="sub">I'm looking for an entry-level Java Developer or Java Full Stack Developer role in Pune, hybrid or remote. Email me and I'll send my resume.</p>
+      <div class="contact-grid">
+        <a class="c" href="mailto:ghadgerupalinana@gmail.com"><b>Email</b><span>ghadgerupalinana@gmail.com</span></a>
+        <a class="c" href="https://www.linkedin.com/in/rupali-ghadge-2978a4307"><b>LinkedIn</b><span>linkedin.com/in/rupali-ghadge-2978a4307</span></a>
+        <a class="c" href="https://github.com/RupaliGhadge2865"><b>GitHub</b><span>github.com/RupaliGhadge2865</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Rupali Ghadge, Pune, Maharashtra</div></footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tags = {
+    'tags-spend': ['React', 'JavaScript', 'Spring Boot', 'Spring Data JPA', 'MySQL', 'JUnit 5'],
+    'tags-hire': ['Java 17', 'Spring Boot', 'Spring Security', 'JWT', 'Spring Data JPA', 'MySQL'],
+    'tags-ems': ['Java 17', 'Spring MVC', 'JSP', 'Maven', 'Tomcat'],
+    'tags-atm': ['Core Java', 'Swing', 'JDBC', 'MySQL']
+  };
+  for (const [id, list] of Object.entries(tags)) {
+    document.getElementById(id).innerHTML = list.map(t => `<span class="tag">${esc(t)}</span>`).join('');
+  }
+
+  const api = [
+    ['POST', '/api/auth/register', 'Public'], ['POST', '/api/auth/login', 'Public'],
+    ['GET', '/api/jobs', 'Public'], ['GET', '/api/jobs/{id}', 'Public'],
+    ['POST', '/api/jobs', 'Recruiter'], ['PUT', '/api/jobs/{id}', 'Recruiter'],
+    ['PATCH', '/api/jobs/{id}/close', 'Recruiter'], ['GET', '/api/recruiter/jobs', 'Recruiter'],
+    ['POST', '/api/jobs/{jobId}/applications', 'Candidate'], ['GET', '/api/applications/me', 'Candidate'],
+    ['GET', '/api/jobs/{jobId}/applications', 'Recruiter'], ['PATCH', '/api/applications/{id}/status', 'Recruiter']
+  ];
+  document.getElementById('api-rows').innerHTML = api.map(([m, p, w]) =>
+    `<div class="api-row"><span class="m ${m}">${m}</span><code>${esc(p)}</code><span class="who">${esc(w)}</span></div>`).join('');
+
+  const lines = [
+    ['Frontend', 'var(--blue)', ['React', 'Hooks', 'JavaScript (ES6)', 'HTML5', 'CSS3', 'Responsive design']],
+    ['Backend', 'var(--red)', ['Core Java', 'OOP', 'Collections', 'Spring Boot', 'Spring MVC', 'Spring Security', 'JWT', 'REST APIs', 'JDBC', 'JSP']],
+    ['Data', 'var(--amber)', ['MySQL', 'SQL', 'Spring Data JPA', 'Hibernate']],
+    ['Testing & tools', 'var(--green)', ['JUnit 5', 'Mockito', 'Postman', 'Git', 'GitHub', 'Maven', 'IntelliJ IDEA', 'Eclipse']]
+  ];
+  document.getElementById('skill-lines').innerHTML = lines.map(([name, c, items]) =>
+    `<div class="skill-line" style="--c:${c}"><div class="skill-name" style="color:${c}"><i></i><span style="color:var(--ink)">${esc(name)}</span></div>
+     <div class="track">${items.map(i => `<span class="stop">${esc(i)}</span>`).join('')}</div></div>`).join('');
+
+  // Metro diagram of one request through the stack
+  const stations = [
+    ['React UI', 'Button click, form, table'],
+    ['REST API', 'JSON over HTTP'],
+    ['JWT security', 'Who is calling?'],
+    ['Service layer', 'Business rules'],
+    ['JPA / Hibernate', 'Objects to rows'],
+    ['MySQL', 'Saved data']
+  ];
+  const colours = ['var(--blue)', 'var(--red)', 'var(--red)', 'var(--red)', 'var(--amber)', 'var(--amber)'];
+  const svg = document.getElementById('metro-svg');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    const n = stations.length;
+    const vertical = W < 560;
+    let pts;
+    if (!vertical) {
+      const left = 40, right = W - 40, top = H * 0.36, low = H * 0.62;
+      pts = stations.map((_, i) => {
+        const x = left + (right - left) * i / (n - 1);
+        const y = i < 2 ? top : i < 4 ? (top + low) / 2 : low;
+        return [x, y];
+      });
+    } else {
+      const x = 44, t = 26, b = H - 26;
+      pts = stations.map((_, i) => [x, t + (b - t) * i / (n - 1)]);
+    }
+    let segs = '';
+    let full = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 0; i < n - 1; i++) {
+      const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+      let d;
+      if (!vertical && y1 !== y2) {
+        const mx = (x1 + x2) / 2, dy = y2 - y1;
+        d = `M${x1},${y1} L${mx - Math.abs(dy) / 2},${y1} L${mx + Math.abs(dy) / 2},${y2} L${x2},${y2}`;
+      } else d = `M${x1},${y1} L${x2},${y2}`;
+      full += ' ' + d.replace(/^M[^L]*/, '');
+      segs += `<path d="${d}" fill="none" stroke="${colours[i]}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    const st = pts.map(([x, y], i) => {
+      const [name, note] = stations[i];
+      const ring = `<circle cx="${x}" cy="${y}" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/>`;
+      if (vertical) {
+        return ring + `<text x="${x + 28}" y="${y - 2}" font-size="17" font-weight="800" fill="var(--ink)">${esc(name)}</text>
+          <text x="${x + 28}" y="${y + 18}" font-size="14" fill="var(--muted)">${esc(note)}</text>`;
+      }
+      const above = i % 2 === 0;
+      const ty = above ? y - 34 : y + 42;
+      const anchor = i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';
+      const tx = i === 0 ? x - 16 : i === n - 1 ? x + 16 : x;
+      return ring + `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="17" font-weight="800" fill="var(--ink)">${esc(name)}</text>
+        <text x="${tx}" y="${ty + 19}" text-anchor="${anchor}" font-size="14" fill="var(--muted)">${esc(note)}</text>`;
+    }).join('');
+    const token = reduce ? '' :
+      `<circle r="8" fill="var(--ink)"><animateMotion dur="6s" repeatCount="indefinite" path="${full}"/></circle>`;
+    svg.innerHTML = `${segs}${st}${token}`;
+  };
+  const metroObserver = new ResizeObserver(draw);
+  metroObserver.observe(svg);
+  draw();
+}
+</script>
+</body>
+</html>
